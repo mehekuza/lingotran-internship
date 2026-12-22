@@ -28,6 +28,9 @@ My personal website, with my about, experience, projects, skills and contact det
 | 3 | **LingoQuest (Quizora)** | A retro arcade word quiz in English, Kannada and Spanish for Kids, Teens and Pros. | [Live](https://mehekuza.github.io/lingotran-internship/lingoquest/) · [Code](../lingoquest/) |
 | 4 | **LingoVault** | A SQLite database of words, learners and attempts, built while learning SQL. | [SQL file](lingovault.sql) · [Glossary](glossary.md) |
 | 5 | **LingoProbe** | QA testing of a Kannada MCQ activity: test cases and bug reports. | [Live](https://mehekuza.github.io/lingotran-internship/day8-lingoprobe/) · [Report](../day8-lingoprobe/lingoprobe.md) |
+| 6 | **Become the Shopkeeper** | A French shopping role-play inside a Lingotran French chapter — customers order in French (du fromage, des pommes), you tap products to fill the basket. Teaches partitive articles. | [Live](https://mehekuza.github.io/lingotran-internship/shopkeeper/) · [Code](../shopkeeper/) |
+| 7 | **Sound Mechanics** | Master French Sounds — interactive pronunciation drills with voice feedback, sits as Chapter 17 inside a Lingotran French course. | [Live](https://mehekuza.github.io/lingotran-internship/sound-mechanics/) · [Code](../sound-mechanics/) |
+| 8 | **Learn French with Lingotran** | Animated French A1 course with original characters (Emma, Léo, Camille). Watch cartoon scenes in a Parisian café, learn vocabulary, do interactive exercises (match, quiz, fill, order), and practice speaking with mic feedback. | [Live](https://mehekuza.github.io/lingotran-internship/learn-french-with-lingotran/) · [Code](../learn-french-with-lingotran/) |
 
 ---
 

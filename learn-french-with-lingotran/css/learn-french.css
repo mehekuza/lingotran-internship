@@ -1,0 +1,613 @@
+/* ============================================================
+   Learn French with Lingotran — custom styles
+   Sits on top of platform.css (same theme tokens).
+   ============================================================ */
+
+/* ============================================================
+   FIX — constrain ALL inline SVG icons that had no size
+   ============================================================ */
+.lf-start svg,
+.lf-start .btn-ico svg { width: 15px; height: 15px; fill: currentColor; }
+.lf-cta svg            { width: 16px; height: 16px; }
+.l-icon svg            { width: 22px; height: 22px; }
+.lesson-row .l-head .chev       { width: 20px; height: 20px; stroke: #9aa0b0; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.topbar .user svg      { width: 26px; height: 26px; }
+
+/* ============================================================
+   LESSON ROW STATES (locked / coming-soon / available / done)
+   ============================================================ */
+
+/* Locked — greyed out */
+.lesson-row.state-locked .l-icon       { background: #f2f2f6; border-color: #d9d9e2; color: #a2a5b3; box-shadow: none; }
+.lesson-row.state-locked .l-icon svg   { fill: none; stroke: #a2a5b3; stroke-width: 1.8; }
+.lesson-row.state-locked .l-text b     { color: #a2a5b3; }
+.lesson-row.state-locked .l-text small { color: #b5b8c2; }
+.lesson-row.state-locked .l-head       { cursor: not-allowed; }
+
+/* Coming soon — unlocked but no content yet (amber tint) */
+.lesson-row.state-coming-soon .l-icon       { background: #fff7e8; border-color: #e9c76a; }
+.lesson-row.state-coming-soon .l-icon svg   { fill: none; stroke: #c99a1a; stroke-width: 1.8; }
+.lesson-row.state-coming-soon .l-text b     { color: #8a6a1a; }
+.lesson-row.state-coming-soon .l-text small { color: #a08248; }
+
+/* Available — primary purple accent */
+.lesson-row.state-available .l-icon       { background: #f3eeff; border-color: #5b21b6; box-shadow: 0 0 0 4px #ff6b4a1a; }
+.lesson-row.state-available .l-icon svg   { fill: #5b21b6; }
+.lesson-row.state-available .l-text b     { color: #1b1333; }
+
+/* Done — green */
+.lesson-row.state-done .l-icon       { background: #12a16b; border-color: #12a16b; color: #fff; }
+.lesson-row.state-done .l-icon svg   { fill: none; stroke: #fff; stroke-width: 2.4; }
+.lesson-row.state-done .l-text b     { color: #12a16b; }
+.lesson-row.state-done .l-text b::after { content: " ✓"; color: #12a16b; }
+
+/* Status badges beside the lesson title */
+.status-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .3px;
+  padding: 2px 7px;
+  border-radius: 20px;
+  margin-left: 8px;
+  vertical-align: 2px;
+}
+.badge-locked { background: #f2f2f6; color: #a2a5b3; }
+.badge-soon   { background: #fff7e8; color: #c99a1a; }
+.badge-ready  { background: #f3eeff; color: #5b21b6; }
+.badge-done   { background: #d8f5e5; color: #12a16b; }
+
+/* Disabled "Finish earlier to unlock" / "Coming soon" row-level button */
+.redo-btn[disabled] {
+  width: 100%;
+  text-align: left;
+  border: 1px solid #ececf2;
+  background: #f8f8fb;
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #9aa0b0;
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   HERO BANNER
+   ============================================================ */
+.lf-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 36px 36px 32px;
+  margin-top: 8px;
+  background: linear-gradient(135deg, #f3eeff 0%, #fff4ec 55%, #ffe8e0 100%);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  box-shadow: 0 10px 30px #5b21b614;
+}
+.lf-hero-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: .5;
+  pointer-events: none;
+}
+.lf-hero-glow-a { width: 240px; height: 240px; background: #b89cf9; top: -80px; left: -60px; }
+.lf-hero-glow-b { width: 220px; height: 220px; background: #ffb79a; bottom: -80px; right: -40px; }
+.lf-hero-text { position: relative; flex: 1; min-width: 0; z-index: 2; }
+.lf-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #5b21b6;
+  background: #ffffffaa;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+.lf-hero h1 {
+  font-size: clamp(26px, 3.4vw, 36px);
+  font-weight: 800;
+  letter-spacing: -.6px;
+  margin: 12px 0 8px;
+  color: #1b1333;
+}
+.lf-hero p {
+  margin: 0 0 20px;
+  color: #4a4463;
+  font-size: 15px;
+  max-width: 460px;
+  line-height: 1.6;
+}
+.lf-hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.lf-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(90deg, #5b21b6, #7c3aed);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 8px 20px #5b21b640;
+  transition: transform .15s;
+}
+.lf-cta:hover { transform: translateY(-1px); }
+.lf-stat {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b6f80;
+  background: #ffffffbb;
+  padding: 7px 12px;
+  border-radius: 999px;
+}
+.lf-stat b { color: #5b21b6; font-weight: 800; margin-right: 3px; }
+.lf-hero-chars {
+  position: relative;
+  width: 200px;
+  height: 160px;
+  flex: none;
+  z-index: 1;
+}
+.lf-char { position: absolute; width: 110px; height: 150px; }
+.lf-char-a { left: 0; top: 0; animation: lfBobA 3.5s ease-in-out infinite; }
+.lf-char-b { right: 0; top: 10px; animation: lfBobB 3.5s ease-in-out .9s infinite; }
+@keyframes lfBobA { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-6px) rotate(-2deg); } }
+@keyframes lfBobB { 0%, 100% { transform: translateY(0) rotate(4deg);  } 50% { transform: translateY(-6px) rotate(2deg);  } }
+
+/* ============================================================
+   LESSON ROWS (dashboard)
+   ============================================================ */
+.lf-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(90deg, #5b21b6, #7c3aed);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 6px 14px #5b21b630;
+  cursor: pointer;
+  transition: transform .15s;
+}
+.lf-start:hover:not(:disabled) { transform: translateY(-1px); }
+.lf-start:disabled { opacity: .5; cursor: not-allowed; }
+.lf-start .btn-ico { display: inline-flex; align-items: center; }
+.lf-mobile-logo { font-size: 20px; font-weight: 800; color: #5b21b6; letter-spacing: -.3px; }
+.logo { font-size: 24px; font-weight: 800; letter-spacing: -.3px; }
+
+/* ============================================================
+   LESSON PLAYER (fullscreen overlay)
+   ============================================================ */
+.lesson-player {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: linear-gradient(180deg, #faf6ff 0%, #fff4ec 100%);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.lesson-player[hidden] { display: none; }
+body.in-lesson { overflow: hidden; }
+.player-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  background: #fff;
+  border-bottom: 1px solid #ece6ff;
+  box-shadow: 0 2px 10px #5b21b614;
+}
+.close-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid #e4ddfa; background: #fff; color: #5b21b6;
+  font-size: 18px; font-weight: 800; cursor: pointer; flex: none;
+}
+.close-btn:hover { background: #f6f1ff; }
+.player-meta small {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #7c3aed;
+}
+.player-meta b {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  color: #1b1333;
+}
+.player-stage {
+  flex: 1;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+/* ---------- Player card shell ---------- */
+.player-card {
+  width: 100%;
+  max-width: 820px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 10px 40px #5b21b614;
+  padding: 24px;
+}
+.player-card.wide { max-width: 900px; }
+.player-head { text-align: center; margin-bottom: 18px; }
+.player-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #fff;
+  background: #5b21b6;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+.player-head h2 {
+  margin: 10px 0 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -.3px;
+}
+
+/* ---------- Scene canvas ---------- */
+.scene-wrap {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #efe7ff;
+  margin-bottom: 14px;
+}
+.scene-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 800 / 420;
+}
+
+/* ===== Character entry (fades + slides in from left or right) =====
+   Only applied to .char-wrap — SVG position is on the parent group,
+   so these CSS transforms don't fight the scene coordinates. */
+.char-wrap {
+  opacity: 0;
+  animation: charEnterFade 0.75s ease-out forwards;
+}
+.char-wrap.enter-left  { animation-name: charEnterLeft;  }
+.char-wrap.enter-right { animation-name: charEnterRight; }
+@keyframes charEnterLeft {
+  0%   { opacity: 0; transform: translateX(-110px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes charEnterRight {
+  0%   { opacity: 0; transform: translateX(110px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes charEnterFade {
+  0%   { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Mouth: closed by default, open while talking ===== */
+.char .mouth-open   { opacity: 0; }
+.char .mouth-closed { opacity: 1; }
+.char.talking .mouth-closed { animation: mouthClosed 0.24s steps(2, end) infinite; }
+.char.talking .mouth-open   { animation: mouthOpen   0.24s steps(2, end) infinite; }
+@keyframes mouthClosed { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes mouthOpen   { 0%, 49% { opacity: 0; } 50%, 100% { opacity: 1; } }
+
+/* ===== Arms swing while talking ===== */
+.char.talking .arm-left  { animation: armSwingL 0.5s ease-in-out infinite alternate; transform-origin: 0 0; }
+.char.talking .arm-right { animation: armSwingR 0.5s ease-in-out infinite alternate; transform-origin: 0 0; }
+@keyframes armSwingL { 0% { transform: rotate(0deg); } 100% { transform: rotate(-12deg); } }
+@keyframes armSwingR { 0% { transform: rotate(0deg); } 100% { transform: rotate(12deg); } }
+
+/* ===== Speech bubble — hidden by default, pops when .show ===== */
+.bubble            { opacity: 0; transform: scale(0.5); transform-origin: center center; }
+.bubble.show       { animation: bubblePop 0.5s cubic-bezier(.17,.89,.32,1.27) forwards; }
+@keyframes bubblePop {
+  0%   { opacity: 0; transform: scale(0.5); }
+  60%  { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* ===== Scene progress bar (shows how far into the scene audio is) ===== */
+.scene-progress {
+  width: 100%;
+  height: 4px;
+  background: #e4ddfa;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+.scene-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #5b21b6, #7c3aed);
+  transition: width .15s linear;
+}
+
+/* ===== Pulse Next button when ready ===== */
+.icon-round.pulse {
+  animation: nextPulse 1.6s ease-in-out infinite;
+  background: linear-gradient(90deg, #5b21b6, #7c3aed);
+  color: #fff;
+  border-color: transparent;
+}
+@keyframes nextPulse {
+  0%, 100% { box-shadow: 0 0 0 0 #5b21b655; }
+  50%      { box-shadow: 0 0 0 10px #5b21b600; }
+}
+
+/* ---------- Subtitles ---------- */
+.subtitle-box {
+  background: #1b1333;
+  color: #fff;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  text-align: center;
+}
+.fr-line { font-size: 20px; font-weight: 700; letter-spacing: -.2px; }
+.en-line { font-size: 14px; color: #c6b8e7; margin-top: 4px; }
+
+/* ---------- Player controls ---------- */
+.player-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+}
+.icon-round {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  height: 46px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid #e4ddfa;
+  background: #fff;
+  color: #5b21b6;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .15s, background .15s;
+}
+.icon-round:hover:not(:disabled) { background: #f6f1ff; transform: translateY(-1px); }
+.icon-round:disabled { opacity: .35; cursor: not-allowed; }
+.icon-round.big { min-width: 56px; height: 56px; font-size: 18px; }
+.icon-round.mic { background: linear-gradient(90deg, #ff6b4a, #ff8569); color: #fff; border: 0; }
+
+/* ---------- Scene progress dots ---------- */
+.scene-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+.scene-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #e4ddfa;
+}
+.scene-dot.on   { background: #5b21b6; transform: scale(1.3); }
+.scene-dot.done { background: #12a16b; }
+
+/* ============================================================
+   VOCABULARY PANEL
+   ============================================================ */
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.vocab-card {
+  position: relative;
+  background: #faf8ff;
+  border: 1px solid #e4ddfa;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.vc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.vc-fr { font-size: 16px; font-weight: 800; color: #1b1333; }
+.vc-audio {
+  width: 32px; height: 32px; border-radius: 50%; border: 0; background: #5b21b6; color: #fff;
+  cursor: pointer; font-size: 14px;
+}
+.vc-en { color: #4a4463; font-size: 14px; margin-top: 4px; }
+.vc-note { display: block; color: #8a8599; font-size: 12px; margin-top: 4px; }
+.vc-save {
+  display: inline-block;
+  margin-top: 10px;
+  background: #fff;
+  border: 1px solid #e4ddfa;
+  color: #5b21b6;
+  font-size: 12px; font-weight: 700;
+  padding: 5px 10px; border-radius: 20px; cursor: pointer;
+}
+.vc-save:disabled { opacity: .7; }
+
+/* ============================================================
+   ACTIVITIES (shared)
+   ============================================================ */
+.act h3 { margin: 0 0 6px; font-size: 18px; font-weight: 800; color: #1b1333; }
+.act-help { margin: 0 0 16px; color: #6b6f80; font-size: 14px; }
+.act-feedback { margin-top: 12px; font-size: 14px; min-height: 22px; }
+.act-feedback.good { color: #12a16b; }
+.act-feedback.bad  { color: #d64545; }
+
+.q-progress { font-size: 12px; color: #8a8599; margin-bottom: 8px; }
+.q-progress b { color: #5b21b6; }
+.q-text { font-size: 17px; font-weight: 700; color: #1b1333; margin: 10px 0 16px; }
+.q-text.en { color: #4a4463; font-weight: 500; font-style: italic; }
+
+/* Match */
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.match-col { display: flex; flex-direction: column; gap: 10px; }
+.match-chip {
+  padding: 12px 14px;
+  background: #faf8ff;
+  border: 1px solid #e4ddfa;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  color: #1b1333;
+  cursor: pointer;
+  transition: transform .1s;
+}
+.match-chip:hover:not(:disabled) { background: #f0eaff; }
+.match-chip.picked { background: #5b21b6; color: #fff; border-color: #5b21b6; }
+.match-chip.correct { background: #d8f5e5; border-color: #12a16b; color: #0a6a46; }
+.match-chip.wrong   { background: #ffe0e0; border-color: #d64545; color: #8a1b1b; }
+.match-chip:disabled { cursor: default; }
+
+/* MCQ */
+.opt-list { display: grid; gap: 10px; margin-bottom: 8px; }
+.opt-btn {
+  padding: 12px 16px;
+  background: #faf8ff;
+  border: 1px solid #e4ddfa;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  color: #1b1333;
+  cursor: pointer;
+  transition: transform .1s;
+}
+.opt-btn:hover:not(:disabled) { background: #f0eaff; }
+.opt-btn.correct { background: #d8f5e5; border-color: #12a16b; color: #0a6a46; }
+.opt-btn.wrong   { background: #ffe0e0; border-color: #d64545; color: #8a1b1b; }
+.opt-btn:disabled { cursor: default; }
+.next-btn { margin-top: 14px; }
+
+/* Fill */
+.fill-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px; }
+.fill-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px; }
+.fill-before, .fill-after { color: #1b1333; font-weight: 600; }
+.fill-input {
+  min-width: 140px;
+  padding: 8px 12px;
+  border: 2px solid #e4ddfa;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  color: #5b21b6;
+  background: #fff;
+  outline: none;
+}
+.fill-input:focus { border-color: #5b21b6; }
+.fill-input.correct { background: #d8f5e5; border-color: #12a16b; color: #0a6a46; }
+.fill-input.wrong   { background: #ffe0e0; border-color: #d64545; color: #8a1b1b; }
+.fill-hint { color: #8a8599; font-size: 12px; font-style: italic; }
+
+/* Order */
+.order-answer {
+  min-height: 60px;
+  border: 2px dashed #e4ddfa;
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  background: #faf8ff;
+}
+.order-answer.correct { border-color: #12a16b; background: #e9f9f0; }
+.order-answer.wrong   { border-color: #d64545; background: #ffe0e0; }
+.order-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 0 14px;
+  min-height: 40px;
+}
+.order-chip {
+  padding: 8px 14px;
+  background: #5b21b6;
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.order-chip:hover { background: #7c3aed; }
+
+/* Activity done screen */
+.act-done { text-align: center; padding: 20px 0; }
+.act-done .done-icon { font-size: 48px; margin-bottom: 10px; }
+.act-done h3 { font-size: 22px; }
+
+/* ============================================================
+   SPEAKING PRACTICE
+   ============================================================ */
+.say-card {
+  background: #faf8ff;
+  border: 1px solid #e4ddfa;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+  margin-bottom: 18px;
+}
+.say-fr { font-size: 28px; font-weight: 800; color: #1b1333; letter-spacing: -.4px; }
+.say-en { color: #6b6f80; font-size: 14px; margin-top: 4px; }
+.say-actions { display: flex; justify-content: center; gap: 12px; margin: 20px 0 14px; flex-wrap: wrap; }
+.say-status { font-size: 14px; color: #4a4463; min-height: 22px; }
+.say-transcript { font-size: 14px; color: #1b1333; margin-top: 6px; min-height: 22px; }
+
+/* ============================================================
+   LESSON DONE
+   ============================================================ */
+.done-card { text-align: center; }
+.done-card .burst { font-size: 60px; animation: burstIn .6s ease-out; }
+@keyframes burstIn { 0% { transform: scale(0); } 70% { transform: scale(1.3); } 100% { transform: scale(1); } }
+.done-card h2 { font-size: 28px; font-weight: 800; margin: 8px 0; }
+.done-card p { color: #4a4463; margin: 6px 0 20px; font-size: 15px; }
+.done-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  background: linear-gradient(135deg, #f3eeff, #fff4ec);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+.done-stats > div { display: flex; flex-direction: column; align-items: center; }
+.done-stats b { font-size: 26px; color: #5b21b6; font-weight: 800; }
+.done-stats small { color: #6b6f80; font-size: 12px; margin-top: 2px; }
+.done-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 760px) {
+  .lf-hero { flex-direction: column; text-align: left; padding: 26px 22px 24px; }
+  .lf-hero-chars { width: 100%; height: 130px; }
+  .lf-char-a { left: 20%; }
+  .lf-char-b { right: 20%; }
+  .player-stage { padding: 14px; }
+  .player-card { padding: 16px; }
+  .fr-line { font-size: 16px; }
+  .say-fr { font-size: 22px; }
+  .match-grid { grid-template-columns: 1fr; }
+}

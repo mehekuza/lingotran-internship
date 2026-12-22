@@ -1,0 +1,11 @@
+{
+  "name": "lingotran-sound-mechanics",
+  "version": "1.0.0",
+  "description": "Sound Mechanics – Master French Sounds: a pronunciation chapter for the Lingotran learner app (local demo).",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/run-tests.js"
+  },
+  "license": "UNLICENSED"
+}
