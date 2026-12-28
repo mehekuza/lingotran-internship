@@ -49,7 +49,7 @@
   // 2. Small helpers
   // ------------------------------------------------------------------
   const $app = document.getElementById('app');
-  const COURSE_URL = '../index.html#ch17'; // My Learning page with Chapter 17
+  const COURSE_URL = '../shopkeeper/index.html#ch17'; // My Learning page with Chapter 17
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const ipaOf = (w) => (L[w] ? L[w].ipa : '');
   const enOf = (w) => (L[w] ? L[w].en : '');
