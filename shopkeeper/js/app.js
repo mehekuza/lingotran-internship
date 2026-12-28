@@ -94,7 +94,7 @@
     });
     document.querySelectorAll("[data-other]").forEach(b => b.onclick = () => toast("This prototype only includes the Become the Shopkeeper and Sound Mechanics activities."));
     document.querySelectorAll("[data-open='shop']").forEach(b => b.onclick = openLesson);
-    document.querySelectorAll("[data-sm]").forEach(b => b.onclick = () => { location.href = `sound-mechanics/index.html#/play/${b.dataset.sm}`; });
+    document.querySelectorAll("[data-sm]").forEach(b => b.onclick = () => { location.href = `../sound-mechanics/index.html#/play/${b.dataset.sm}`; });
     document.querySelectorAll("[data-sm-locked]").forEach(b => b.onclick = () => toast("Finish any 2 Sound Mechanics lessons first – the review only uses sounds you've learned."));
   }
 
@@ -117,7 +117,7 @@
 
   // "My Progress" in the side menu opens the Sound Mechanics progress page
   document.querySelectorAll(".nav a").forEach(a => {
-    if (a.textContent.trim() === "My Progress") { a.removeAttribute("data-soon"); a.href = "sound-mechanics/index.html#/progress"; }
+    if (a.textContent.trim() === "My Progress") { a.removeAttribute("data-soon"); a.href = "../sound-mechanics/index.html#/progress"; }
   });
 
   $("closeLesson").onclick = closeLesson;
